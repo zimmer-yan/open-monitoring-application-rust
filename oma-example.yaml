@@ -1,0 +1,17 @@
+monitors:
+  foo:
+    type: dnslookup
+    url: example.com
+    record_type: A
+    resolved_ip: 127.0.0.1
+    run_interval: 30
+    signal_after_subsequent_fails: 1
+    failure_webhook: http://localhost:9999/webhook
+
+  bar:
+    type: statuscode
+    url: http://google.com
+    statuscode: 200
+    run_interval: 10
+    signal_after_subsequent_fails: 2
+    failure_webhook: http://localhost:9999/webhook
