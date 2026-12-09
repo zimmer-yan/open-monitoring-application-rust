@@ -12,7 +12,7 @@ pub struct Config {
 #[derive(Debug, Deserialize, Serialize)]
 pub struct MonitorSpec {
     #[serde(flatten)]
-    pub rule: RuleSpec,
+    pub rule: MonitoringConfig,
     pub run_interval: u64,
     #[serde(default = "default_signal_after_subsequent_fails")]
     pub signal_after_subsequent_fails: u32,
@@ -21,7 +21,7 @@ pub struct MonitorSpec {
 
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(tag = "type")]
-pub enum RuleSpec {
+pub enum MonitoringConfig {
     #[serde(rename = "dnslookup")]
     DnsLookup {
         url: String,
@@ -29,7 +29,7 @@ pub enum RuleSpec {
         resolved_ip: IpAddr,
     },
     #[serde(rename = "statuscode")]
-    StatusCode { url: String, statuscode: u16 },
+    HttpStatusCode { url: String, statuscode: u16 },
 }
 
 #[allow(clippy::upper_case_acronyms)]
