@@ -11,8 +11,8 @@ fn main() {
     let cfg = match Config::query() {
         Ok(cfg) => cfg,
         Err(e) => {
-            println!("Could not load config: {e}");
-            return;
+            eprintln!("Could not load config: {e}");
+            std::process::exit(1);
         }
     };
     println!("{cfg:?}");
