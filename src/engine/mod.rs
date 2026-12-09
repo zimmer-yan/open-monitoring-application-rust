@@ -1,6 +1,5 @@
 pub mod dnslookup;
-#[allow(clippy::module_inception)]
-pub mod engine;
+pub mod core;
 pub mod statuscode;
 
-pub use engine::eval_rule;
+pub use core::eval_rule;
