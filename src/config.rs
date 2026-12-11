@@ -28,8 +28,8 @@ pub enum MonitoringConfig {
         record_type: RecordType,
         resolved_ip: IpAddr,
     },
-    #[serde(rename = "statuscode")]
-    HttpStatusCode { url: String, statuscode: u16 },
+    #[serde(rename = "httpstatuscode")]
+    HttpStatusCode { url: String, httpstatuscode: u16 },
 }
 
 #[allow(clippy::upper_case_acronyms)]

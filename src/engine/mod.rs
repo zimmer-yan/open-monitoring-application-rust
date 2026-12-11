@@ -1,5 +1,5 @@
 pub mod dnslookup;
 pub mod core;
-pub mod statuscode;
+pub mod httpstatuscode;
 
 pub use core::eval_rule;

@@ -51,9 +51,9 @@ monitors:
     failure_webhook: http://localhost:9999/webhook
 
   bar:
-    type: statuscode
+    type: httpstatuscode
     url: http://google.com
-    statuscode: 200
+    httpstatuscode: 200
     run_interval: 10
     signal_after_subsequent_fails: 2
     failure_webhook: http://localhost:9999/webhook
@@ -73,10 +73,10 @@ Common monitor fields:
 - `record_type`: currently checks `A` or `AAAA` from the resolver result
 - `resolved_ip`: expected IP address
 
-`statuscode` fields:
+`httpstatuscode` fields:
 
 - `url`: full URL (for example `https://example.com/health`)
-- `statuscode`: expected HTTP status code (for example `200`)
+- `httpstatuscode`: expected HTTP status code (for example `200`)
 
 ## Webhook payload
 

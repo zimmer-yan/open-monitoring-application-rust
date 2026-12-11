@@ -9,9 +9,9 @@ monitors:
     failure_webhook: http://localhost:9999/webhook
 
   bar:
-    type: statuscode
+    type: httpstatuscode
     url: http://google.com
-    statuscode: 200
+    httpstatuscode: 200
     run_interval: 10
     signal_after_subsequent_fails: 2
     failure_webhook: http://localhost:9999/webhook
