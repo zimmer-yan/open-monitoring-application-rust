@@ -4,6 +4,7 @@ use crate::monitor::Monitor;
 mod config;
 mod engine;
 mod monitor;
+mod error;
 
 use std::{thread, time};
 

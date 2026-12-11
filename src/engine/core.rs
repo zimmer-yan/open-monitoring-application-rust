@@ -1,8 +1,9 @@
 use crate::config::MonitoringConfig;
 use crate::engine::dnslookup::check_dns_lookup;
 use crate::engine::httpstatuscode::check_status_code;
+use crate::error::Error;
 
-pub fn eval_rule(rule: &MonitoringConfig) -> Result<(), String> {
+pub fn eval_rule(rule: &MonitoringConfig) -> Result<(), Error> {
     match rule {
         MonitoringConfig::DnsLookup {
             url,

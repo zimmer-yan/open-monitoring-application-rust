@@ -67,7 +67,7 @@ impl<'a> Monitor<'a> {
                     state.consecutive_failures += 1;
                     eprintln!("Monitor {name} failed with error `{error}`");
                     if state.consecutive_failures >= monitor.signal_after_subsequent_fails {
-                        signal_error = Some((error, state.consecutive_failures));
+                        signal_error = Some((error.details, state.consecutive_failures));
                     }
                 }
             };
